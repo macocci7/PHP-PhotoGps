@@ -20,6 +20,20 @@ final class ArrowTest extends TestCase
         );
     }
 
+    public function test_make_rotates_clockwise_and_preserves_transparency(): void
+    {
+        $original = Arrow::make(0)->core()->native();
+        $east = Arrow::make(90)->core()->native();
+        $west = Arrow::make(270)->core()->native();
+        $diagonal = Arrow::make(45)->core()->native();
+
+        $northPixel = imagecolorsforindex($original, imagecolorat($original, 25, 10));
+        $this->assertLessThan(127, $northPixel['alpha']);
+        $this->assertSame($northPixel, imagecolorsforindex($east, imagecolorat($east, 39, 25)));
+        $this->assertSame($northPixel, imagecolorsforindex($west, imagecolorat($west, 10, 24)));
+        $this->assertSame(127, imagecolorsforindex($diagonal, imagecolorat($diagonal, 0, 0))['alpha']);
+    }
+
     public static function provide_save_can_save_image_correctly(): array
     {
         return [

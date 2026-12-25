@@ -2,7 +2,8 @@
 
 namespace Macocci7\PhpPhotoGps\Helpers;
 
-use Intervention\Image\ImageManager as Image;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
 use Macocci7\PhpPhotoGps\Helpers\Config;
 use Macocci7\PhpPhotoGps\Helpers\Exif;
 
@@ -28,7 +29,6 @@ class Arrow
     public static function make(float $degrees)
     {
         Config::load();
-        // t = 360 - deg
         // | degree | direction |
         // |  ---   |    ---    |
         // |    0°  |   North   |
@@ -37,10 +37,10 @@ class Arrow
         // |  270°  |   West    |
         // |  360°  |   North   |
         $degrees = Exif::simplifyDegrees($degrees);
-        $basePath = __DIR__ . '/' . Config::get('pathBaseArrow');   // @phpstan-ignore-line
-        $image = Image::gd()->read($basePath);
+        $basePath = __DIR__ . '/' . Config::get('pathBaseArrow');
+        $image = ImageManager::usingDriver(Driver::class)->decodePath($basePath);
         if ($degrees > 0) {
-            $image->rotate(0 - $degrees, 'transparent');
+            $image->rotate($degrees, '#00000000');
         }
         return $image;
     }

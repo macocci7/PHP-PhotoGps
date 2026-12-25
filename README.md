@@ -68,7 +68,7 @@ if ($pg->hasGeo()) {
 
 ## 3. Requirements
 
-- PHP 8.1 or later
+- PHP 8.3 or later
 - GD library enabled
 
   check with commands:

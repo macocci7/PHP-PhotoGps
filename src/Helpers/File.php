@@ -34,7 +34,6 @@ class File
             $savePath = sprintf("%s/%s.jpg", $dir, $date->format("YmdHisu"));
             $savePath = self::newPath($savePath);
         }
-        // @phpstan-ignore-next-line
         if (!self::save($savePath, file_get_contents($uri))) {
             return null;
         }
@@ -50,9 +49,9 @@ class File
     {
         $i = 0;
         $pathinfo = pathinfo($path);
-        $dir  = $pathinfo['dirname']; // @phpstan-ignore-line
+        $dir  = $pathinfo['dirname'];
         $base = $pathinfo['filename'];
-        $ext  = $pathinfo['extension']; // @phpstan-ignore-line
+        $ext  = $pathinfo['extension'];
         while (file_exists($path)) {
             $i++;
             $path = sprintf("%s/%s_%d.%s", $dir, $base, $i, $ext);
