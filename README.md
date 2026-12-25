@@ -1350,11 +1350,3 @@ The code below creates a list of photos in the dir `img/`.
 ## 7. LICENSE
 
 [MIT](LICENSE)
-
-## 8. Changelog
-
-[CHANGELOG](CHANGELOG.md)
-
-***
-
-Copyright 2023 - 2025 macocci7
