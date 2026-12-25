@@ -37,7 +37,7 @@ class Gps
         if (!self::$configLoaded) {
             self::init();
         }
-        return Config::get($key); // @phpstan-ignore-line
+        return Config::get($key);
     }
 
     /**
@@ -47,7 +47,7 @@ class Gps
      */
     public static function type(string $key)
     {
-        return self::def($key)['type'] ?? null; // @phpstan-ignore-line
+        return self::def($key)['type'] ?? null;
     }
 
     /**
@@ -57,7 +57,7 @@ class Gps
      */
     public static function count(string $key)
     {
-        return self::def($key)['count'] ?? null; // @phpstan-ignore-line
+        return self::def($key)['count'] ?? null;
     }
 
     /**
@@ -67,7 +67,7 @@ class Gps
      */
     public static function values(string $key)
     {
-        return self::def($key)['values'] ?? null;  // @phpstan-ignore-line
+        return self::def($key)['values'] ?? null;
     }
 
     /**
@@ -97,13 +97,13 @@ class Gps
         foreach ($gps as $key => $value) {
             $count = self::count($prefix . $key);
             if (self::isDefByte($prefix . $key)) {
-                $separator = self::def($prefix . $key)['separator']; // @phpstan-ignore-line
-                $gps[$key] = Exif::byte2ascii($value, $count, $separator); // @phpstan-ignore-line
+                $separator = self::def($prefix . $key)['separator'];
+                $gps[$key] = Exif::byte2ascii($value, $count, $separator);
                 continue;
             }
             $gps[$key] = is_array($value)
-            ? array_map(fn ($v) => Exif::stripNullByte($v), $value) // @phpstan-ignore-line
-            : Exif::stripNullByte($value)   // @phpstan-ignore-line
+            ? array_map(fn ($v) => Exif::stripNullByte($v), $value)
+            : Exif::stripNullByte($value)
             ;
         }
         return $gps;

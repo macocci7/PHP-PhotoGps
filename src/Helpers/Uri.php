@@ -29,7 +29,7 @@ class Uri
         if (!isset(self::$config)) {
             Config::load();
         }
-        self::$config = Config::get();  // @phpstan-ignore-line
+        self::$config = Config::get();
     }
 
     /**
@@ -48,7 +48,7 @@ class Uri
         if (!isset(self::$config[$key])) {
             return null;
         }
-        return self::$config[$key]; // @phpstan-ignore-line
+        return self::$config[$key];
     }
 
     /**
@@ -63,7 +63,7 @@ class Uri
             return false;
         }
         foreach ($schemes as $scheme) {
-            if (str_starts_with($uri, $scheme)) {   // @phpstan-ignore-line
+            if (str_starts_with($uri, $scheme)) {
                 return true;
             }
         }

@@ -53,7 +53,7 @@ class PhotoGps
         Config::load();
         $props = ['lang', 'units', ];
         foreach ($props as $prop) {
-            $this->{$prop} = Config::get($prop); // @phpstan-ignore-line
+            $this->{$prop} = Config::get($prop);
         }
     }
 

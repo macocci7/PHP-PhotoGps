@@ -2,8 +2,6 @@
 <ruleset name="PhotoGps">
     <description>The coding standard for PhotoGps.</description>
 
-    <config name="php_version" value="80000"/>
-
     <rule ref="PSR12">
     </rule>
     <!-- tests are special -->

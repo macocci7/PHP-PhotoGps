@@ -68,7 +68,7 @@ if ($pg->hasGeo()) {
 
 ## 3. Requirements
 
-- PHP 8.1 or later
+- PHP 8.3 or later
 - GD library enabled
 
   check with commands:
@@ -1350,11 +1350,3 @@ The code below creates a list of photos in the dir `img/`.
 ## 7. LICENSE
 
 [MIT](LICENSE)
-
-## 8. Changelog
-
-[CHANGELOG](CHANGELOG.md)
-
-***
-
-Copyright 2023 - 2025 macocci7
